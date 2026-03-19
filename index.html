@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إهداء خاص لـ ميار</title>
+    <style>
+        body {
+            margin: 0; padding: 0;
+            background: radial-gradient(circle, #5e0b2b, #2d0515);
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+        #entry-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #2d0515; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 100; transition: 1s;
+        }
+        #main-content { display: none; opacity: 0; transition: 2s; text-align: center; z-index: 10; }
+        .card {
+            background: rgba(255, 255, 255, 0.1); padding: 30px; border-radius: 30px;
+            backdrop-filter: blur(15px); border: 2px solid #ffb7c5;
+            max-width: 380px; box-shadow: 0 0 30px rgba(255, 183, 197, 0.4);
+        }
+        h1 { color: #ffb7c5; font-size: 2rem; }
+        .btn {
+            padding: 15px 40px; background: #ffb7c5; color: #2d0515;
+            border: none; border-radius: 50px; font-weight: bold; cursor: pointer;
+        }
+        .sakura {
+            position: absolute; background: #ffb7c5; border-radius: 100% 0 100% 0;
+            opacity: 0.7; pointer-events: none; animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="entry-screen">
+        <h2 style="color: #ffb7c5; margin-bottom: 25px;">أنتِ أجمل بنت بالدنيا؟ 🌸</h2>
+        <button class="btn" onclick="startSurprise()">نعم، أكيد!</button>
+    </div>
+
+    <div id="main-content">
+        <div class="card">
+            <h1>عيد مبارك يا ميار 🌸</h1>
+            <p style="color: white; line-height: 1.8;">
+                كل عام وإنتِ العيد وقبله وبعده.. وكل عام وإنتِ أجمل صدفة مرّت بعمري. <br><br>
+                يا ربي أيامچ كلها ربيع وأعياد، ووجهچ الطيب هذا دوم يضحك وما تفارگه السعادة. عساچ دوم من عواده بصحة وسلامة.
+            </p>
+            <div style="color: #ffb7c5; font-weight: bold; margin-top: 15px;">أحبچ يا أحلى ميار ❤️</div>
+        </div>
+    </div>
+
+    <audio id="kazemAudio">
+        <source src="https://www.melody4arab.com/music/iraq/kazem_el_saher/the_best_of_kazem_el_saher/Eid_Wa_Hob.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function startSurprise() {
+            var audio = document.getElementById("kazemAudio");
+            audio.play();
+
+            document.getElementById('entry-screen').style.opacity = '0';
+            setTimeout(function() {
+                document.getElementById('entry-screen').style.display = 'none';
+                var main = document.getElementById('main-content');
+                main.style.display = 'block';
+                setTimeout(function() { main.style.opacity = '1'; }, 50);
+            }, 1000);
+
+            setInterval(createSakura, 150);
+        }
+
+        function createSakura() {
+            var leaf = document.createElement('div');
+            leaf.classList.add('sakura');
+            leaf.style.width = Math.random() * 12 + 8 + 'px';
+            leaf.style.height = leaf.style.width;
+            leaf.style.left = Math.random() * 100 + 'vw';
+            leaf.style.animationDuration = Math.random() * 3 + 5 + 's';
+            document.body.appendChild(leaf);
+            setTimeout(function() { leaf.remove(); }, 6000);
+        }
+    </script>
+</body>
+</html>
+
